@@ -1,0 +1,554 @@
+[32m2025-10-22 17:30:45.387[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m359[0m - [1mModel args: ModelArguments(model_name_or_path='bigscience/bloomz-560m', tokenizer_name_or_path=None, load_in_8bit=False, load_in_4bit=False, cache_dir=None, model_revision='main', hf_hub_token=None, use_fast_tokenizer=False, torch_dtype='float32', device_map='auto', trust_remote_code=True)[0m
+[32m2025-10-22 17:30:45.388[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m360[0m - [1mData args: DataArguments(dataset_name=None, dataset_config_name=None, train_file_dir='./data/pretrain', validation_file_dir='./data/pretrain', max_train_samples=20000, max_eval_samples=10, streaming=False, block_size=128, overwrite_cache=False, validation_split_percentage=1, preprocessing_num_workers=1, keep_linebreaks=True)[0m
+[32m2025-10-22 17:30:45.388[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m361[0m - [1mTraining args: Seq2SeqTrainingArguments(
+_n_gpu=0,
+adafactor=False,
+adam_beta1=0.9,
+adam_beta2=0.999,
+adam_epsilon=1e-08,
+auto_find_batch_size=False,
+bf16=False,
+bf16_full_eval=False,
+data_seed=None,
+dataloader_drop_last=False,
+dataloader_num_workers=0,
+dataloader_persistent_workers=False,
+dataloader_pin_memory=True,
+ddp_backend=None,
+ddp_broadcast_buffers=None,
+ddp_bucket_cap_mb=None,
+ddp_find_unused_parameters=False,
+ddp_timeout=30000,
+debug=[],
+deepspeed=None,
+disable_tqdm=False,
+dispatch_batches=None,
+do_eval=True,
+do_predict=False,
+do_train=True,
+eval_accumulation_steps=None,
+eval_delay=0,
+eval_steps=50,
+evaluation_strategy=steps,
+fp16=False,
+fp16_backend=auto,
+fp16_full_eval=False,
+fp16_opt_level=O1,
+fsdp=[],
+fsdp_config={'min_num_params': 0, 'xla': False, 'xla_fsdp_grad_ckpt': False},
+fsdp_min_num_params=0,
+fsdp_transformer_layer_cls_to_wrap=None,
+full_determinism=False,
+generation_config=None,
+generation_max_length=None,
+generation_num_beams=None,
+gradient_accumulation_steps=1,
+gradient_checkpointing=True,
+gradient_checkpointing_kwargs=None,
+greater_is_better=None,
+group_by_length=True,
+half_precision_backend=auto,
+hub_always_push=False,
+hub_model_id=None,
+hub_private_repo=False,
+hub_strategy=every_save,
+hub_token=<HUB_TOKEN>,
+ignore_data_skip=False,
+include_inputs_for_metrics=False,
+include_num_input_tokens_seen=False,
+include_tokens_per_second=False,
+jit_mode_eval=False,
+label_names=None,
+label_smoothing_factor=0.0,
+learning_rate=0.0002,
+length_column_name=length,
+load_best_model_at_end=False,
+local_rank=0,
+log_level=passive,
+log_level_replica=warning,
+log_on_each_node=True,
+logging_dir=outputs-pt-v1/runs/Oct22_17-30-45_cn0214010252l,
+logging_first_step=True,
+logging_nan_inf_filter=True,
+logging_steps=10,
+logging_strategy=steps,
+lr_scheduler_kwargs={},
+lr_scheduler_type=linear,
+max_grad_norm=1.0,
+max_steps=-1,
+metric_for_best_model=None,
+mp_parameters=,
+neftune_noise_alpha=None,
+no_cuda=False,
+num_train_epochs=1.0,
+optim=adamw_torch,
+optim_args=None,
+output_dir=outputs-pt-v1,
+overwrite_output_dir=True,
+past_index=-1,
+per_device_eval_batch_size=3,
+per_device_train_batch_size=3,
+predict_with_generate=False,
+prediction_loss_only=False,
+push_to_hub=False,
+push_to_hub_model_id=None,
+push_to_hub_organization=None,
+push_to_hub_token=<PUSH_TO_HUB_TOKEN>,
+ray_scope=last,
+remove_unused_columns=True,
+report_to=['tensorboard'],
+resume_from_checkpoint=None,
+run_name=outputs-pt-v1,
+save_on_each_node=False,
+save_only_model=False,
+save_safetensors=True,
+save_steps=500,
+save_strategy=steps,
+save_total_limit=3,
+seed=42,
+skip_memory_metrics=True,
+sortish_sampler=False,
+split_batches=False,
+tf32=None,
+torch_compile=False,
+torch_compile_backend=None,
+torch_compile_mode=None,
+torchdynamo=None,
+tpu_metrics_debug=False,
+tpu_num_cores=None,
+use_cpu=False,
+use_ipex=False,
+use_legacy_prediction_loop=False,
+use_mps_device=False,
+warmup_ratio=0.05,
+warmup_steps=0,
+weight_decay=0.01,
+)[0m
+[32m2025-10-22 17:30:45.388[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m362[0m - [1mScript args: ScriptArguments(use_peft=True, target_modules='all', lora_rank=8, lora_dropout=0.05, lora_alpha=16.0, modules_to_save=None, peft_path=None, qlora=False)[0m
+[32m2025-10-22 17:30:45.388[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m363[0m - [1mProcess rank: 0, device: cpu, n_gpu: 0 distributed training: True, 16-bits training: False[0m
+/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/huggingface_hub/file_download.py:945: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+[32m2025-10-22 17:30:46.545[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m471[0m - [1mtrain files: ['./data/pretrain/en_article_tail500.txt', './data/pretrain/fever.txt', './data/pretrain/tianlongbabu.txt'][0m
+[32m2025-10-22 17:30:46.545[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m481[0m - [1meval files: ['./data/pretrain/en_article_tail500.txt', './data/pretrain/fever.txt', './data/pretrain/tianlongbabu.txt'][0m
+[32m2025-10-22 17:30:47.428[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m513[0m - [1mRaw datasets: DatasetDict({
+    train: Dataset({
+        features: ['text'],
+        num_rows: 3876
+    })
+    validation: Dataset({
+        features: ['text'],
+        num_rows: 3876
+    })
+})[0m
+[32m2025-10-22 17:30:47.589[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m576[0m - [34m[1mNum train_samples: 2466[0m
+[32m2025-10-22 17:30:47.589[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m577[0m - [34m[1mTokenized training example:[0m
+[32m2025-10-22 17:30:47.590[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m578[0m - [34m[1mcontract to work in specified mines and mills. There seemed to be no
+limit to the factories, forges, refineries, and railways that could be
+built, to the multitudes that could be employed in conquering a
+continent. As for the future, that was in the hands of Providence!
+
+=Business Theories of Politics.=--As the statesmen of Hamilton's school
+and the planters of Calhoun's had their theories of government and
+politics, so the leaders in business enterprise had theirs. It was
+simple and easily stated. "It is the duty of the government,[0m
+[32m2025-10-22 17:30:47.591[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m590[0m - [34m[1mNum eval_samples: 10[0m
+[32m2025-10-22 17:30:47.591[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m591[0m - [34m[1mTokenized eval example:[0m
+[32m2025-10-22 17:30:47.591[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m592[0m - [34m[1mcontract to work in specified mines and mills. There seemed to be no
+limit to the factories, forges, refineries, and railways that could be
+built, to the multitudes that could be employed in conquering a
+continent. As for the future, that was in the hands of Providence!
+
+=Business Theories of Politics.=--As the statesmen of Hamilton's school
+and the planters of Calhoun's had their theories of government and
+politics, so the leaders in business enterprise had theirs. It was
+simple and easily stated. "It is the duty of the government,[0m
+[32m2025-10-22 17:30:48.616[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m651[0m - [1mFine-tuning method: LoRA(PEFT)[0m
+[32m2025-10-22 17:30:48.616[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m656[0m - [1mInit new peft model[0m
+[32m2025-10-22 17:30:48.617[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m669[0m - [1mPeft target_modules: ['dense', 'dense_4h_to_h', 'dense_h_to_4h', 'query_key_value'][0m
+[32m2025-10-22 17:30:48.617[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m670[0m - [1mPeft lora_rank: 8[0m
+The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers, 8-bit multiplication, and GPU quantization are unavailable.
+trainable params: 3,145,728 || all params: 562,360,320 || trainable%: 0.5593794384354857
+[32m2025-10-22 17:30:49.149[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m715[0m - [1m*** Train ***[0m
+[32m2025-10-22 17:30:49.346[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m716[0m - [34m[1mTrain dataloader example: {'input_ids': tensor([[185483,     57,  30214,  40768,   2317,  22196,  16120,    321,    242,
+           1176,  27879,     50, 115933,    355, 161879,  44008, 126939, 119645,
+          42572,  45040,  22196,  19128,   2140,  10994,   2317, 116763,    355,
+           3616,   2140, 116449, 100049,  30012,  70670,   2211,  22159,    420,
+         210283,   1023,  47747,  68386,   2241,   1533, 149536, 185483,     57,
+          30214,   9471,   3136,    321,    242,  14739, 115933, 170054,     15,
+          25698,     55,  13293,   2140,  87866, 116763,    745,  30012,   4596,
+           2013,    706,    773,   2317,   2140,  15775,  16071,   4549, 111695,
+           2086,  22631,    355,  30012,  70670,   2211,   1262,  26441,  22159,
+            355,   5355,   1262,   4110,   1023,  30012, 141707,   2140,  30012,
+         181119,    420,   8362,  22597,   1023,   6768,   1312,   2993,   1311,
+          70920,   2241,   1533,   7725,  22597, 149536,     43,  17143,  13931,
+         146513,    355,   9416,  10436,     43,  17143, 122093,    355, 185483,
+             57,  30214,   6768,   2140,  48711,  20457,     15, 205365,  19128,
+            355,  30012],
+        [130717,     97,     79,   5171,  26122,   9291,  22103,  20338,  15445,
+          80915,   4526,  11139,  48317,  15755,  16120,  19128,    355,   3616,
+         235141,   4526,   2140, 235141,   4526,  26122,  11139,  48317,  15755,
+          22729, 148391,   4369,  19530,  98266,    373,  11139, 187821,    420,
+         172353,    355,     44,     12, 138785,  19816,  11002,   1262,   7698,
+           1985,    355,  22103,   2891,  29259,   4721,    355,  32699,    909,
+         123985,  29693,  22103,  34221,    355,  69456,    909, 128982,  22103,
+          34221,    420,   8967,   9130,   1653,  22103,   2891,  28604, 144825,
+          19128,    355,  27582,   1262,   7698,   1985,    355,  20617,  27582,
+          10436,  22103,  77138,  25011,    420,  33773,  26122,  11139,  48317,
+          15755,   1262,  60348,  19128,    420,   1312, 139169,  19530,  77138,
+           2524,   4441,     20,   5440,   2595,  27883,  64611,   5355,  50850,
+           2406,   1702, 150034,   4567,    773,   1262,  77138,   1203,  19530,
+            355,  50231,   3574,  54661,   2140,  11139,  48317,  15755,    773,
+          77138,  19530],
+        [  7998,    777,   8577,   5242,   2106, 225787,    726,    420, 159434,
+         124808,  60523,   9453,  19270,  15361,    355,  18094,  33428,   5242,
+          18660,  41975,   4158,   2311,    355,   6167,   2887,  81376,   2106,
+         225787,   2498,   1190,   5033,   2405,  59485,  16787,   2524,   4077,
+            726,  12939,   4928,  16268,    355, 104908,   2000,   7420,   4589,
+         186056,   5759,   8238,   7786,   4002,    355,  12395,    648,  29277,
+            420,    982,  14876,  24357, 131421,  42043,  25410, 119408,   2382,
+            706,   1194,   2086,  30625,  83497,  58445,   4077,  41975,   4158,
+           2106,   6843,   1494,   3763,  38858,  41975,   4158,   2311,  44539,
+            982,    189,  14876,  15822,   1528,  25410,  41975,   4158,   2106,
+           3003,   1572, 182765,   9453,  96199,    355,  68158,  42246,  42246,
+          60377,  60377,    373,    420,    982,   2630,   4069,   6043,   2038,
+           3476,   1572,    814,   4697,  33539,  17658,   4069,  10333,  22142,
+          59485,   2336,    355, 202470, 235956,  27028,    355,   3026,   4550,
+           1069,   2125]]), 'attention_mask': tensor([[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+         1, 1, 1, 1, 1, 1, 1, 1]]), 'labels': tensor([[185483,     57,  30214,  40768,   2317,  22196,  16120,    321,    242,
+           1176,  27879,     50, 115933,    355, 161879,  44008, 126939, 119645,
+          42572,  45040,  22196,  19128,   2140,  10994,   2317, 116763,    355,
+           3616,   2140, 116449, 100049,  30012,  70670,   2211,  22159,    420,
+         210283,   1023,  47747,  68386,   2241,   1533, 149536, 185483,     57,
+          30214,   9471,   3136,    321,    242,  14739, 115933, 170054,     15,
+          25698,     55,  13293,   2140,  87866, 116763,    745,  30012,   4596,
+           2013,    706,    773,   2317,   2140,  15775,  16071,   4549, 111695,
+           2086,  22631,    355,  30012,  70670,   2211,   1262,  26441,  22159,
+            355,   5355,   1262,   4110,   1023,  30012, 141707,   2140,  30012,
+         181119,    420,   8362,  22597,   1023,   6768,   1312,   2993,   1311,
+          70920,   2241,   1533,   7725,  22597, 149536,     43,  17143,  13931,
+         146513,    355,   9416,  10436,     43,  17143, 122093,    355, 185483,
+             57,  30214,   6768,   2140,  48711,  20457,     15, 205365,  19128,
+            355,  30012],
+        [130717,     97,     79,   5171,  26122,   9291,  22103,  20338,  15445,
+          80915,   4526,  11139,  48317,  15755,  16120,  19128,    355,   3616,
+         235141,   4526,   2140, 235141,   4526,  26122,  11139,  48317,  15755,
+          22729, 148391,   4369,  19530,  98266,    373,  11139, 187821,    420,
+         172353,    355,     44,     12, 138785,  19816,  11002,   1262,   7698,
+           1985,    355,  22103,   2891,  29259,   4721,    355,  32699,    909,
+         123985,  29693,  22103,  34221,    355,  69456,    909, 128982,  22103,
+          34221,    420,   8967,   9130,   1653,  22103,   2891,  28604, 144825,
+          19128,    355,  27582,   1262,   7698,   1985,    355,  20617,  27582,
+          10436,  22103,  77138,  25011,    420,  33773,  26122,  11139,  48317,
+          15755,   1262,  60348,  19128,    420,   1312, 139169,  19530,  77138,
+           2524,   4441,     20,   5440,   2595,  27883,  64611,   5355,  50850,
+           2406,   1702, 150034,   4567,    773,   1262,  77138,   1203,  19530,
+            355,  50231,   3574,  54661,   2140,  11139,  48317,  15755,    773,
+          77138,  19530],
+        [  7998,    777,   8577,   5242,   2106, 225787,    726,    420, 159434,
+         124808,  60523,   9453,  19270,  15361,    355,  18094,  33428,   5242,
+          18660,  41975,   4158,   2311,    355,   6167,   2887,  81376,   2106,
+         225787,   2498,   1190,   5033,   2405,  59485,  16787,   2524,   4077,
+            726,  12939,   4928,  16268,    355, 104908,   2000,   7420,   4589,
+         186056,   5759,   8238,   7786,   4002,    355,  12395,    648,  29277,
+            420,    982,  14876,  24357, 131421,  42043,  25410, 119408,   2382,
+            706,   1194,   2086,  30625,  83497,  58445,   4077,  41975,   4158,
+           2106,   6843,   1494,   3763,  38858,  41975,   4158,   2311,  44539,
+            982,    189,  14876,  15822,   1528,  25410,  41975,   4158,   2106,
+           3003,   1572, 182765,   9453,  96199,    355,  68158,  42246,  42246,
+          60377,  60377,    373,    420,    982,   2630,   4069,   6043,   2038,
+           3476,   1572,    814,   4697,  33539,  17658,   4069,  10333,  22142,
+          59485,   2336,    355, 202470, 235956,  27028,    355,   3026,   4550,
+           1069,   2125]])}[0m
+  0%|                                                   | 0/822 [00:00<?, ?it/s]/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 4.7596, 'learning_rate': 4.7619047619047615e-06, 'epoch': 0.0}         
+{'loss': 4.6921, 'learning_rate': 4.761904761904762e-05, 'epoch': 0.01}         
+{'loss': 4.6738, 'learning_rate': 9.523809523809524e-05, 'epoch': 0.02}         
+{'loss': 4.4799, 'learning_rate': 0.00014285714285714287, 'epoch': 0.04}        
+{'loss': 4.3734, 'learning_rate': 0.00019047619047619048, 'epoch': 0.05}        
+{'loss': 4.3322, 'learning_rate': 0.00019794871794871796, 'epoch': 0.06}        
+  6%|██▌                                       | 50/822 [03:04<47:40,  3.71s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.81it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.27it/s][A
+                                                                                [A
+[A{'eval_loss': 3.8813767433166504, 'eval_accuracy': 0.32598425196850395, 'eval_runtime': 3.851, 'eval_samples_per_second': 2.597, 'eval_steps_per_second': 1.039, 'epoch': 0.06}
+  6%|██▌                                       | 50/822 [03:07<47:40,  3.71s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.48it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 4.1934, 'learning_rate': 0.0001953846153846154, 'epoch': 0.07}         
+{'loss': 4.1964, 'learning_rate': 0.00019282051282051282, 'epoch': 0.09}        
+{'loss': 4.3472, 'learning_rate': 0.00019025641025641025, 'epoch': 0.1}         
+{'loss': 4.1867, 'learning_rate': 0.0001876923076923077, 'epoch': 0.11}         
+{'loss': 4.435, 'learning_rate': 0.00018512820512820515, 'epoch': 0.12}         
+ 12%|████▉                                    | 100/822 [06:28<51:11,  4.25s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.92it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.36it/s][A
+                                                                                [A
+[A{'eval_loss': 3.7591381072998047, 'eval_accuracy': 0.3401574803149606, 'eval_runtime': 5.0846, 'eval_samples_per_second': 1.967, 'eval_steps_per_second': 0.787, 'epoch': 0.12}
+ 12%|████▉                                    | 100/822 [06:33<51:11,  4.25s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:03<00:00,  1.52it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 4.2117, 'learning_rate': 0.00018256410256410258, 'epoch': 0.13}        
+{'loss': 4.0689, 'learning_rate': 0.00018, 'epoch': 0.15}                       
+{'loss': 4.0561, 'learning_rate': 0.00017743589743589744, 'epoch': 0.16}        
+{'loss': 4.2451, 'learning_rate': 0.00017487179487179488, 'epoch': 0.17}        
+{'loss': 4.0646, 'learning_rate': 0.00017230769230769234, 'epoch': 0.18}        
+ 18%|███████▍                                 | 150/822 [09:53<43:44,  3.90s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.80it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.29it/s][A
+                                                                                [A
+[A{'eval_loss': 3.642169952392578, 'eval_accuracy': 0.35590551181102364, 'eval_runtime': 3.738, 'eval_samples_per_second': 2.675, 'eval_steps_per_second': 1.07, 'epoch': 0.18}
+ 18%|███████▍                                 | 150/822 [09:56<43:44,  3.90s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.52it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 3.9413, 'learning_rate': 0.00016974358974358974, 'epoch': 0.19}        
+{'loss': 4.2388, 'learning_rate': 0.0001671794871794872, 'epoch': 0.21}         
+{'loss': 4.1177, 'learning_rate': 0.0001646153846153846, 'epoch': 0.22}         
+{'loss': 4.171, 'learning_rate': 0.00016205128205128207, 'epoch': 0.23}         
+{'loss': 4.1332, 'learning_rate': 0.0001594871794871795, 'epoch': 0.24}         
+ 24%|█████████▉                               | 200/822 [13:08<38:20,  3.70s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.80it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.28it/s][A
+                                                                                [A
+[A{'eval_loss': 3.638528823852539, 'eval_accuracy': 0.35826771653543305, 'eval_runtime': 3.8452, 'eval_samples_per_second': 2.601, 'eval_steps_per_second': 1.04, 'epoch': 0.24}
+ 24%|█████████▉                               | 200/822 [13:12<38:20,  3.70s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.47it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 4.1537, 'learning_rate': 0.00015692307692307693, 'epoch': 0.26}        
+{'loss': 3.9567, 'learning_rate': 0.00015435897435897436, 'epoch': 0.27}        
+{'loss': 4.1927, 'learning_rate': 0.0001517948717948718, 'epoch': 0.28}         
+{'loss': 4.1708, 'learning_rate': 0.00014923076923076923, 'epoch': 0.29}        
+{'loss': 4.0022, 'learning_rate': 0.00014666666666666666, 'epoch': 0.3}         
+ 30%|████████████▍                            | 250/822 [16:21<36:53,  3.87s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.82it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.29it/s][A
+                                                                                [A
+[A{'eval_loss': 3.5970311164855957, 'eval_accuracy': 0.3669291338582677, 'eval_runtime': 3.7691, 'eval_samples_per_second': 2.653, 'eval_steps_per_second': 1.061, 'epoch': 0.3}
+ 30%|████████████▍                            | 250/822 [16:25<36:53,  3.87s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.51it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 4.0329, 'learning_rate': 0.0001441025641025641, 'epoch': 0.32}         
+{'loss': 4.0462, 'learning_rate': 0.00014153846153846156, 'epoch': 0.33}        
+{'loss': 4.0052, 'learning_rate': 0.000138974358974359, 'epoch': 0.34}          
+{'loss': 3.9555, 'learning_rate': 0.00013641025641025642, 'epoch': 0.35}        
+{'loss': 3.9328, 'learning_rate': 0.00013384615384615385, 'epoch': 0.36}        
+ 36%|██████████████▉                          | 300/822 [19:31<31:52,  3.66s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.83it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.29it/s][A
+                                                                                [A
+[A{'eval_loss': 3.6017024517059326, 'eval_accuracy': 0.36141732283464567, 'eval_runtime': 3.7909, 'eval_samples_per_second': 2.638, 'eval_steps_per_second': 1.055, 'epoch': 0.36}
+ 36%|██████████████▉                          | 300/822 [19:35<31:52,  3.66s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.49it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 4.0099, 'learning_rate': 0.00013128205128205129, 'epoch': 0.38}        
+{'loss': 4.1178, 'learning_rate': 0.00012871794871794875, 'epoch': 0.39}        
+{'loss': 3.8577, 'learning_rate': 0.00012615384615384615, 'epoch': 0.4}         
+{'loss': 4.0646, 'learning_rate': 0.0001235897435897436, 'epoch': 0.41}         
+{'loss': 3.8654, 'learning_rate': 0.00012102564102564103, 'epoch': 0.43}        
+ 43%|█████████████████▍                       | 350/822 [22:45<29:49,  3.79s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.82it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.27it/s][A
+                                                                                [A
+[A{'eval_loss': 3.5878570079803467, 'eval_accuracy': 0.3669291338582677, 'eval_runtime': 3.8302, 'eval_samples_per_second': 2.611, 'eval_steps_per_second': 1.044, 'epoch': 0.43}
+ 43%|█████████████████▍                       | 350/822 [22:48<29:49,  3.79s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.48it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 4.1095, 'learning_rate': 0.00011846153846153846, 'epoch': 0.44}        
+{'loss': 4.1368, 'learning_rate': 0.00011589743589743591, 'epoch': 0.45}        
+{'loss': 3.9222, 'learning_rate': 0.00011333333333333334, 'epoch': 0.46}        
+{'loss': 3.9306, 'learning_rate': 0.00011076923076923077, 'epoch': 0.47}        
+{'loss': 4.026, 'learning_rate': 0.0001082051282051282, 'epoch': 0.49}          
+ 49%|███████████████████▉                     | 400/822 [26:02<28:39,  4.07s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.62it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.18it/s][A
+                                                                                [A
+[A{'eval_loss': 3.579984188079834, 'eval_accuracy': 0.36929133858267715, 'eval_runtime': 4.1329, 'eval_samples_per_second': 2.42, 'eval_steps_per_second': 0.968, 'epoch': 0.49}
+ 49%|███████████████████▉                     | 400/822 [26:06<28:39,  4.07s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.40it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 3.8636, 'learning_rate': 0.00010564102564102565, 'epoch': 0.5}         
+{'loss': 3.8594, 'learning_rate': 0.00010307692307692307, 'epoch': 0.51}        
+{'loss': 3.8765, 'learning_rate': 0.00010051282051282052, 'epoch': 0.52}        
+{'loss': 4.0019, 'learning_rate': 9.794871794871795e-05, 'epoch': 0.54}         
+{'loss': 3.8792, 'learning_rate': 9.53846153846154e-05, 'epoch': 0.55}          
+ 55%|██████████████████████▍                  | 450/822 [29:14<24:31,  3.96s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.76it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.29it/s][A
+                                                                                [A
+[A{'eval_loss': 3.568023681640625, 'eval_accuracy': 0.36850393700787404, 'eval_runtime': 3.9097, 'eval_samples_per_second': 2.558, 'eval_steps_per_second': 1.023, 'epoch': 0.55}
+ 55%|██████████████████████▍                  | 450/822 [29:18<24:31,  3.96s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.51it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 4.0175, 'learning_rate': 9.282051282051283e-05, 'epoch': 0.56}         
+{'loss': 3.9092, 'learning_rate': 9.025641025641026e-05, 'epoch': 0.57}         
+{'loss': 3.9277, 'learning_rate': 8.76923076923077e-05, 'epoch': 0.58}          
+{'loss': 3.9352, 'learning_rate': 8.512820512820513e-05, 'epoch': 0.6}          
+{'loss': 4.0017, 'learning_rate': 8.256410256410256e-05, 'epoch': 0.61}         
+ 61%|████████████████████████▉                | 500/822 [32:31<21:16,  3.97s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.67it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.30it/s][A
+                                                                                [A
+[A{'eval_loss': 3.550029754638672, 'eval_accuracy': 0.36850393700787404, 'eval_runtime': 4.3858, 'eval_samples_per_second': 2.28, 'eval_steps_per_second': 0.912, 'epoch': 0.61}
+ 61%|████████████████████████▉                | 500/822 [32:36<21:16,  3.97s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.48it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 3.899, 'learning_rate': 8e-05, 'epoch': 0.62}                          
+{'loss': 3.9322, 'learning_rate': 7.743589743589744e-05, 'epoch': 0.63}         
+{'loss': 3.8407, 'learning_rate': 7.487179487179487e-05, 'epoch': 0.64}         
+{'loss': 3.8315, 'learning_rate': 7.23076923076923e-05, 'epoch': 0.66}          
+{'loss': 4.011, 'learning_rate': 6.974358974358974e-05, 'epoch': 0.67}          
+ 67%|███████████████████████████▍             | 550/822 [35:51<18:18,  4.04s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.12it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:03<00:01,  1.15s/it][A
+                                                                                [A
+[A{'eval_loss': 3.548701047897339, 'eval_accuracy': 0.36850393700787404, 'eval_runtime': 5.8731, 'eval_samples_per_second': 1.703, 'eval_steps_per_second': 0.681, 'epoch': 0.67}
+ 67%|███████████████████████████▍             | 550/822 [35:57<18:18,  4.04s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:04<00:00,  1.10it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 3.7538, 'learning_rate': 6.717948717948718e-05, 'epoch': 0.68}         
+{'loss': 3.9566, 'learning_rate': 6.461538461538462e-05, 'epoch': 0.69}         
+{'loss': 3.9507, 'learning_rate': 6.205128205128206e-05, 'epoch': 0.71}         
+{'loss': 3.9409, 'learning_rate': 5.948717948717949e-05, 'epoch': 0.72}         
+{'loss': 3.7984, 'learning_rate': 5.692307692307692e-05, 'epoch': 0.73}         
+ 73%|█████████████████████████████▉           | 600/822 [41:43<13:47,  3.73s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.79it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.32it/s][A
+                                                                                [A
+[A{'eval_loss': 3.534325122833252, 'eval_accuracy': 0.36929133858267715, 'eval_runtime': 3.7815, 'eval_samples_per_second': 2.644, 'eval_steps_per_second': 1.058, 'epoch': 0.73}
+ 73%|█████████████████████████████▉           | 600/822 [41:47<13:47,  3.73s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.48it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 3.9034, 'learning_rate': 5.435897435897436e-05, 'epoch': 0.74}         
+{'loss': 3.8109, 'learning_rate': 5.17948717948718e-05, 'epoch': 0.75}          
+{'loss': 3.8473, 'learning_rate': 4.923076923076924e-05, 'epoch': 0.77}         
+{'loss': 3.8606, 'learning_rate': 4.666666666666667e-05, 'epoch': 0.78}         
+{'loss': 3.8069, 'learning_rate': 4.4102564102564104e-05, 'epoch': 0.79}        
+ 79%|████████████████████████████████▍        | 650/822 [44:44<10:08,  3.54s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.81it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.27it/s][A
+                                                                                [A
+[A{'eval_loss': 3.5247395038604736, 'eval_accuracy': 0.36771653543307087, 'eval_runtime': 3.7773, 'eval_samples_per_second': 2.647, 'eval_steps_per_second': 1.059, 'epoch': 0.79}
+ 79%|████████████████████████████████▍        | 650/822 [44:48<10:08,  3.54s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.50it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 3.9533, 'learning_rate': 4.1538461538461544e-05, 'epoch': 0.8}         
+{'loss': 3.8537, 'learning_rate': 3.8974358974358976e-05, 'epoch': 0.82}        
+{'loss': 3.925, 'learning_rate': 3.641025641025641e-05, 'epoch': 0.83}          
+{'loss': 3.9047, 'learning_rate': 3.384615384615385e-05, 'epoch': 0.84}         
+{'loss': 3.7588, 'learning_rate': 3.128205128205128e-05, 'epoch': 0.85}         
+ 85%|██████████████████████████████████▉      | 700/822 [47:49<07:15,  3.57s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.91it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.34it/s][A
+                                                                                [A
+[A{'eval_loss': 3.5023512840270996, 'eval_accuracy': 0.36850393700787404, 'eval_runtime': 3.6159, 'eval_samples_per_second': 2.766, 'eval_steps_per_second': 1.106, 'epoch': 0.85}
+ 85%|██████████████████████████████████▉      | 700/822 [47:52<07:15,  3.57s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.58it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 3.9079, 'learning_rate': 2.8717948717948717e-05, 'epoch': 0.86}        
+{'loss': 3.9385, 'learning_rate': 2.6153846153846157e-05, 'epoch': 0.88}        
+{'loss': 3.8235, 'learning_rate': 2.358974358974359e-05, 'epoch': 0.89}         
+{'loss': 3.8665, 'learning_rate': 2.102564102564103e-05, 'epoch': 0.9}          
+{'loss': 3.875, 'learning_rate': 1.8461538461538465e-05, 'epoch': 0.91}         
+ 91%|█████████████████████████████████████▍   | 750/822 [50:51<04:20,  3.62s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.90it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.33it/s][A
+                                                                                [A
+[A{'eval_loss': 3.4993972778320312, 'eval_accuracy': 0.36771653543307087, 'eval_runtime': 3.6497, 'eval_samples_per_second': 2.74, 'eval_steps_per_second': 1.096, 'epoch': 0.91}
+ 91%|█████████████████████████████████████▍   | 750/822 [50:54<04:20,  3.62s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.55it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 3.951, 'learning_rate': 1.5897435897435897e-05, 'epoch': 0.92}         
+{'loss': 3.8715, 'learning_rate': 1.3333333333333333e-05, 'epoch': 0.94}        
+{'loss': 3.9523, 'learning_rate': 1.0769230769230771e-05, 'epoch': 0.95}        
+{'loss': 3.8845, 'learning_rate': 8.205128205128205e-06, 'epoch': 0.96}         
+{'loss': 3.9826, 'learning_rate': 5.641025641025641e-06, 'epoch': 0.97}         
+ 97%|███████████████████████████████████████▉ | 800/822 [53:52<01:19,  3.61s/it]
+  0%|                                                     | 0/4 [00:00<?, ?it/s][A
+ 50%|██████████████████████▌                      | 2/4 [00:01<00:01,  1.87it/s][A
+ 75%|█████████████████████████████████▊           | 3/4 [00:02<00:00,  1.34it/s][A
+                                                                                [A
+[A{'eval_loss': 3.500263214111328, 'eval_accuracy': 0.36850393700787404, 'eval_runtime': 3.6111, 'eval_samples_per_second': 2.769, 'eval_steps_per_second': 1.108, 'epoch': 0.97}
+ 97%|███████████████████████████████████████▉ | 800/822 [53:56<01:19,  3.61s/it]
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.57it/s][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 3.8675, 'learning_rate': 3.0769230769230774e-06, 'epoch': 0.99}        
+{'loss': 3.8933, 'learning_rate': 5.128205128205128e-07, 'epoch': 1.0}          
+{'train_runtime': 3315.0976, 'train_samples_per_second': 0.744, 'train_steps_per_second': 0.248, 'train_loss': 4.015253454519304, 'epoch': 1.0}
+100%|█████████████████████████████████████████| 822/822 [55:15<00:00,  4.03s/it]
+***** train metrics *****
+  epoch                    =        1.0
+  train_loss               =     4.0153
+  train_runtime            = 0:55:15.09
+  train_samples            =       2466
+  train_samples_per_second =      0.744
+  train_steps_per_second   =      0.248
+[32m2025-10-22 18:26:05.124[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m733[0m - [34m[1mTraining metrics: {'train_runtime': 3315.0976, 'train_samples_per_second': 0.744, 'train_steps_per_second': 0.248, 'train_loss': 4.015253454519304, 'epoch': 1.0, 'train_samples': 2466}[0m
+[32m2025-10-22 18:26:05.125[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m734[0m - [1mSaving model checkpoint to outputs-pt-v1[0m
+[32m2025-10-22 18:26:05.250[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m742[0m - [1m*** Evaluate ***[0m
+100%|█████████████████████████████████████████████| 4/4 [00:02<00:00,  1.52it/s]
+***** eval metrics *****
+  epoch                   =        1.0
+  eval_accuracy           =     0.3685
+  eval_loss               =     3.5003
+  eval_runtime            = 0:00:03.50
+  eval_samples            =         10
+  eval_samples_per_second =      2.856
+  eval_steps_per_second   =      1.143
+  perplexity              =    33.1253
+[32m2025-10-22 18:26:09.224[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m755[0m - [34m[1mEval metrics: {'eval_loss': 3.5002970695495605, 'eval_accuracy': 0.36850393700787404, 'eval_runtime': 3.5009, 'eval_samples_per_second': 2.856, 'eval_steps_per_second': 1.143, 'epoch': 1.0, 'eval_samples': 10, 'perplexity': 33.125291012458455}[0m
+
+
+perplexity困惑度的数值可以理解为：模型对每个位置的预测平均有多少个 “候选答案”。例如：
+困惑度 = 2：平均每个位置有 2 个合理候选词，模型较确定；
+困惑度 = 33：如你训练中的结果，平均每个位置有 33 个候选词，模型很不确定，预测能力弱
+Perplexity=e平均交叉熵损失
+
+若模型认为文本序列出现的概率越高（P 越大），则困惑度越低（因为是概率的倒数开 N 次方）；
+本质上，困惑度是模型对序列中每个 token（词 / 子词）的平均预测概率的 “反指标”。

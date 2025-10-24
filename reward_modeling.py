@@ -217,17 +217,25 @@ class RewardTrainer(Trainer):
     Trainer for reward models
         Define how to compute the reward loss. Use the InstructGPT pairwise logloss: https://arxiv.org/abs/2203.02155
     """
-
+    #基于 InstructGPT 的 pairwise logloss
     def compute_loss(self, model, inputs, return_outputs=False, **kwargs):
+        # 计算优选回答（chosen）的奖励分
         rewards_chosen = model(input_ids=inputs["input_ids_chosen"],
                                attention_mask=inputs["attention_mask_chosen"])[0]
+        # 计算非优选回答（rejected）的奖励分
         rewards_rejected = model(input_ids=inputs["input_ids_rejected"],
                                  attention_mask=inputs["attention_mask_rejected"])[0]
         # 计算损失：InstructGPT中的pairwise logloss
+        # 计算 pairwise logloss：鼓励 rewards_chosen > rewards_rejected
         loss = -torch.nn.functional.logsigmoid(rewards_chosen - rewards_rejected).mean()
         if return_outputs:
             return loss, {"rewards_chosen": rewards_chosen, "rewards_rejected": rewards_rejected}
         return loss
+    '''
+    当 rewards_chosen > rewards_rejected 时, rewards_chosen - rewards_rejected 为正, logitsigmoid(x) 接近 log(1) = 0,损失接近 0(理想情况）；
+    当 rewards_chosen < rewards_rejected 时,差值为负,logitsigmoid(x) 接近 -∞，损失会很大（惩罚模型）。
+    整体通过 -log(sigmoid(x)) 取平均，实现 “让优选回答分数高于非优选” 的优化目标
+    '''
 
     def evaluate(
             self,
@@ -358,6 +366,7 @@ def main():
             trust_remote_code=model_args.trust_remote_code,
             cache_dir=model_args.cache_dir
         )
+        #序列分类任务 区别前面
         model = AutoModelForSequenceClassification.from_pretrained(
             model_args.model_name_or_path,
             config=config,
@@ -380,6 +389,7 @@ def main():
     if not tokenizer_name_or_path:
         tokenizer_name_or_path = model_args.model_name_or_path
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_name_or_path, **tokenizer_kwargs)
+    #同样需要prompt
     prompt_template = get_conv_template(script_args.template_name)
     if tokenizer.eos_token_id is None:
         tokenizer.eos_token = prompt_template.stop_str  # eos token is required
@@ -492,6 +502,7 @@ def main():
         Turn the dataset into pairs of Question + Answer, where input_ids_chosen is the preferred question + answer
             and text_rejected is the other.
         """
+        #创建一个空字典，用于存储预处理后的结果，分别对应 “优选回答” 和 “非优选回答” 的 input_ids（token 索引）和 attention_mask
         new_examples = {
             "input_ids_chosen": [],
             "attention_mask_chosen": [],
@@ -505,12 +516,16 @@ def main():
                 examples["response_chosen"],
                 examples["response_rejected"]
         ):
+            # 将对话历史（history）、当前问题（question）和回答（chosen/rejected）拼接成完整的对话链条：
+            # 若有历史对话（history 非空），则在历史后追加当前问答对。
+            # 若没有历史对话，则当前问答对就是完整对话。
             system_prompt = system or ""
             chosen_messages = history + [[question, chosen]] if history else [[question, chosen]]
+            # 使用 prompt_template（自定义的模板工具）将对话序列和系统提示格式化为模型可理解的文本 prompt
             chosen_prompt = prompt_template.get_prompt(messages=chosen_messages, system_prompt=system_prompt)
             rejected_messages = history + [[question, rejected]] if history else [[question, rejected]]
             rejected_prompt = prompt_template.get_prompt(messages=rejected_messages, system_prompt=system_prompt)
-
+            # 用 tokenizer（分词器，如 GPT2Tokenizer、LlamaTokenizer 等）将 prompt 转换为模型输入的 input_ids 和 attention_mask
             tokenized_chosen = tokenizer(chosen_prompt)
             tokenized_rejected = tokenizer(rejected_prompt)
 

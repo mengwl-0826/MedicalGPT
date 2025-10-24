@@ -44,6 +44,7 @@ def main():
     print(f"LoRA model: {lora_model_path}")
     peft_config = PeftConfig.from_pretrained(lora_model_path)
 
+    # 加载 LoRA 配置与基础模型
     if peft_config.task_type == "SEQ_CLS":
         print("Loading LoRA for sequence classification model")
         base_model = AutoModelForSequenceClassification.from_pretrained(
@@ -81,6 +82,9 @@ def main():
     new_model.eval()
     print(f"Merging with merge_and_unload...")
     base_model = new_model.merge_and_unload()
+
+    # 通过PeftModel.from_pretrained将基础模型与 LoRA 适配器关联，形成带适配器的模型。
+    # 关键步骤：new_model.merge_and_unload()—— 将 LoRA 适配器的参数合并到基础模型中，并卸载适配器，得到一个完整的、参数合并后的模型（此时模型与普通预训练模型无异，可直接用于推理或部署）。
 
     print("Saving to Hugging Face format...")
     tokenizer.save_pretrained(output_dir)

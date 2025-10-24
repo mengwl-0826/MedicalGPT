@@ -347,11 +347,16 @@ def find_all_linear_names(peft_model, int4=False, int8=False):
 
 
 def main():
+    #使用 Hugging Face 的 HfArgumentParser 解析命令行参数的标准写法，用于将不同类别的参数分别映射到预定义的 dataclass 类中
     parser = HfArgumentParser((ModelArguments, DataArguments, Seq2SeqTrainingArguments, ScriptArguments))
     model_args, data_args, training_args, script_args = parser.parse_args_into_dataclasses()
 
     # Remove the explicit distributed initialization and simplify the process check
     # The Trainer will handle distributed training setup
+    #这句代码用于判断当前进程是否是主进程（在分布式训练中），常用于控制日志打印、模型保存等操作仅在主进程执行，避免重复执行。
+    #当 local_rank = -1 时：表示非分布式训练（单进程），此时当前进程就是主进程。
+    #当 local_rank = 0 时：表示分布式训练中第 0 号进程（通常被视为主进程）。
+    #当 local_rank > 0 时：表示分布式训练中的非主进程（如 1、2、3... 号进程）
     is_main_process = training_args.local_rank in [-1, 0]
 
     # Only log on main process
@@ -377,8 +382,10 @@ def main():
     tokenizer_name_or_path = model_args.tokenizer_name_or_path
     if not tokenizer_name_or_path:
         tokenizer_name_or_path = model_args.model_name_or_path
+    # 通过 AutoTokenizer.from_pretrained 自动加载指定路径的分词器，支持本地路径或 Hugging Face Hub 模型名
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_name_or_path, **tokenizer_kwargs)
-
+    # 用于确定文本序列的最大长度（block_size），确保输入模型的文本长度既符合数据配置，
+    # 又不超过分词器（tokenizer）支持的最大长度，避免模型输入过长导致的错误。
     if data_args.block_size is None:
         block_size = tokenizer.model_max_length
         if block_size > 2048:
@@ -398,10 +405,10 @@ def main():
     # Preprocessing the datasets.
     def tokenize_function(examples):
         tokenized_inputs = tokenizer(
-            examples["text"],
-            truncation=True,
-            padding='max_length',
-            max_length=block_size
+            examples["text"],   # 输入的原始文本列表（一个 batch 的样本）
+            truncation=True,    # 若文本长度超过 max_length，截断到 max_length
+            padding='max_length',   # 用 pad_token 填充到 max_length（即 block_size）
+            max_length=block_size   # 最大序列长度（由之前的逻辑确定）
         )
         # Copy the input_ids to the labels for language modeling. This is suitable for both
         # masked language modeling (like BERT) or causal language modeling (like GPT).
@@ -409,10 +416,14 @@ def main():
 
         return tokenized_inputs
 
+    # 一个简化的文本分词函数，核心作用是对原始文本进行分词处理，但不进行填充（padding），仅返回与文本长度匹配的 token 序列
+    #分词器返回的字典，包含 input_ids（token 索引）、attention_mask（注意力掩码）等
     def tokenize_wo_pad_function(examples):
         return tokenizer(examples["text"])
 
     # Main data processing function that will concatenate all texts from our dataset and generate chunks of block_size.
+    #将批量分词后的短文本（如多条短病历、问答片段）拼接成连续的长文本，再按 block_size 分割成等长的文本块，
+    # 确保每个块的长度恰好为 block_size（或略短，最后剩余部分被丢弃），同时为每个块生成对应的 labels
     def group_text_function(examples):
         # Concatenate all texts.
         concatenated_examples = {k: list(chain(*examples[k])) for k in examples.keys()}
@@ -438,6 +449,7 @@ def main():
     #
     # In distributed training, the load_dataset function guarantee that only one local process can concurrently
     # download the dataset.
+    #从 Hugging Face Datasets 库加载数据集，并处理验证集的划分, 实际传入为None
     if data_args.dataset_name is not None:
         # Downloading and loading a dataset from the hub.
         raw_datasets = load_dataset(
@@ -484,6 +496,9 @@ def main():
             types = [f.split('.')[-1] for f in eval_data_files]
             if len(set(types)) > 1:
                 raise ValueError(f"train files must be same type, e.g. all txt or all jsonl, but got {types}")
+        #.txt 文件用 extension="text" 加载，每条数据对应文本中的一行（或按换行符分割）。
+        # .json 或 .jsonl 用 extension="json" 加载（datasets 库会自动解析 JSON 结构）。
+        # -** 缓存机制 **：本地数据加载后会缓存到 cache_dir，避免重复解析
         extension = "text" if data_files["train"][0].endswith('txt') else 'json'
         if extension == "text":
             dataset_args["keep_linebreaks"] = data_args.keep_linebreaks
@@ -495,6 +510,7 @@ def main():
         )
 
         # If no validation data is there, validation_split_percentage will be used to divide the dataset.
+        #划分逻辑基于原始训练集的样本顺序，"train[:N%]" 和 "train[N%:]" 是 “连续截取” 且无重叠的两部分，确保验证集与训练集无重复样本
         if "validation" not in raw_datasets.keys():
             raw_datasets["validation"] = load_dataset(
                 extension,
@@ -519,6 +535,10 @@ def main():
         column_names = list(raw_datasets["validation"].features)
 
     with training_args.main_process_first(desc="Dataset tokenization and grouping"):
+        # 1. 非流式加载（data_args.streaming=False，最常用场景）
+        # 适合中等大小数据集（可加载到内存），支持多进程加速预处理，并缓存结果避免重复计算。
+        # 第一步：分词（不填充，保留原始长度）
+        # 第二步：拼接短文本为固定长度块（block_size）
         if not data_args.streaming:
             if training_args.group_by_length:
                 tokenized_datasets = raw_datasets.map(
@@ -537,6 +557,7 @@ def main():
                     desc=f"Grouping texts in chunks of {block_size}",
                 )
             else:
+            # 直接对每条文本分词、截断 / 填充到 block_size，无需后续分组步骤。
                 lm_datasets = raw_datasets.map(
                     tokenize_function,
                     batched=True,
@@ -546,6 +567,11 @@ def main():
                     desc="Running tokenizer on dataset" if is_main_process else None,
                 )
         else:
+            # 流式加载
+            # 适合超大数据集（如百万级医疗病历，无法全量加载到内存），预处理逻辑简化：
+            # 不支持多进程（num_proc 省略，默认单进程）。
+            # 不缓存结果（load_from_cache_file 省略，流式数据实时处理）。
+
             if training_args.group_by_length:
                 tokenized_datasets = raw_datasets.map(
                     tokenize_wo_pad_function,
@@ -562,9 +588,15 @@ def main():
                     batched=True,
                     remove_columns=column_names,
                 )
+        # 预处理后得到 lm_datasets（DatasetDict 对象），包含 train 和 validation 分区，每个样本包含：
+        # input_ids：分词后的 token 索引（长度为 block_size）。
+        # attention_mask：注意力掩码（1 表示有效 token，0 表示 pad）。
+        # labels：与 input_ids 一致（用于语言建模损失计算）。
+
 
     train_dataset = None
     max_train_samples = 0
+    #根据配置限制训练数据的最大样本量
     if training_args.do_train:
         if "train" not in lm_datasets:
             raise ValueError("--do_train requires a train dataset")
@@ -668,6 +700,7 @@ def main():
                     model.resize_token_embeddings(len(tokenizer))
             logger.info(f"Peft target_modules: {target_modules}")
             logger.info(f"Peft lora_rank: {script_args.lora_rank}")
+            # Script args: ScriptArguments(use_peft=True, target_modules='all', lora_rank=8, lora_dropout=0.05, lora_alpha=16.0, modules_to_save=None, peft_path=None, qlora=False
             peft_config = LoraConfig(
                 task_type=TaskType.CAUSAL_LM,
                 target_modules=target_modules,
@@ -697,6 +730,12 @@ def main():
         model.is_parallelizable = True
         model.model_parallel = True
 
+    # SavePeftModelTrainer 的特殊作用
+    # SavePeftModelTrainer 是基于 Hugging Face Trainer 的自定义子类，核心扩展在于适配 PEFT 模型的保存逻辑：
+
+    # 普通 Trainer 在保存模型时，可能会尝试保存完整的基础模型参数（导致占用大量磁盘空间），但 PEFT 模型的核心可训练参数是适配器（如 LoRA 的低秩矩阵），基础模型参数无需重复保存。
+    # 自定义的 SavePeftModelTrainer 会覆盖默认的模型保存方法，仅保存 PEFT 适配器参数（通常是一个体积很小的 adapter_model 文件夹），既节省空间，又符合 PEFT 微调的最佳实践（后续加载时只需加载基础模型 + 适配器）
+
     trainer = SavePeftModelTrainer(
         model=model,
         args=training_args,
@@ -718,7 +757,7 @@ def main():
         if training_args.resume_from_checkpoint is not None:
             checkpoint = training_args.resume_from_checkpoint
         train_result = trainer.train(resume_from_checkpoint=checkpoint)
-
+        # 对于因果语言模型（CausalLM），损失通常是自回归语言建模损失（预测下一个 token 的交叉熵损失），由模型内部的lm_head（语言模型头）计算
         metrics = train_result.metrics
         metrics["train_samples"] = max_train_samples
         trainer.log_metrics("train", metrics)

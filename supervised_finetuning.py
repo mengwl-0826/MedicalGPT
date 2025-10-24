@@ -358,7 +358,7 @@ def main():
     # Load tokenizer
     tokenizer_kwargs = {
         "cache_dir": model_args.cache_dir,
-        "use_fast": model_args.use_fast_tokenizer,
+        "use_fast": True,
         "trust_remote_code": model_args.trust_remote_code,
     }
     tokenizer_name_or_path = model_args.tokenizer_name_or_path

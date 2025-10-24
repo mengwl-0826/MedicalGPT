@@ -226,6 +226,9 @@ def create_preprocess_function(tokenizer, prompt_template, script_args, IGNORE_I
         roles = ["human", "gpt"]
 
         def get_dialog(examples):
+            # 跳过长度小于 2 的对话（至少需要 “用户提问 + 模型回答” 一轮交互）；
+            # 确保对话角色交替符合 “human→gpt→human→gpt” 的顺序（roles = ["human", "gpt"]），不符合则跳过；
+            # 确保对话轮次为偶数（避免单轮未完成的对话）
             system_prompts = examples.get("system_prompt", "")
             for i, source in enumerate(examples['conversations']):
                 system_prompt = ""
@@ -257,6 +260,10 @@ def create_preprocess_function(tokenizer, prompt_template, script_args, IGNORE_I
                 if not system_prompt:
                     system_prompt = system_prompts[i] if system_prompts else ""
                 yield prompt_template.get_dialog(history_messages, system_prompt=system_prompt)
+                # 这里的 prompt_template 是外部传入的对话模板对象（通常是 FastChat 中预定义的模板类实例，
+                # 如 ConversationTemplate），其 get_dialog 方法的核心功能就是：
+                # 将原始的对话内容（history_messages 中的 “用户输入 - 模型输出” 对）按照固定格式拼接，
+                # 并自动为每一轮的 “人类”“助手” 角色添加对应的前缀（如 “### 人类：”“### 助手：”）
 
         for dialog in get_dialog(examples):
             input_ids, labels = [], []
@@ -279,7 +286,7 @@ def create_preprocess_function(tokenizer, prompt_template, script_args, IGNORE_I
                     target_ids = target_ids[:-1]
                 if len(input_ids) + len(source_ids) + len(target_ids) + 1 > max_length:
                     break
-
+                # 将每轮的 “用户输入 token + 模型输出 token + eos_token” 拼接，形成完整的输入序列（如 [用户问的token] + [模型答的token] + [eos]）
                 input_ids += source_ids + target_ids + [tokenizer.eos_token_id]  # add eos token for each turn
                 if script_args.train_on_inputs:
                     labels += source_ids + target_ids + [tokenizer.eos_token_id]
@@ -395,6 +402,7 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_name_or_path, **tokenizer_kwargs)
 
     # 设置特殊token
+    # 对分词器（tokenizer）的特殊 tokens（如结束符、开始符、填充符）进行检查和补充配置，确保其与对话模板（prompt_template）适配
     prompt_template = get_conv_template(script_args.template_name)
     if tokenizer.eos_token_id is None:
         tokenizer.eos_token = prompt_template.stop_str

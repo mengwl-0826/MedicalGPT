@@ -1,0 +1,260 @@
+[32m2025-10-23 10:37:44.713[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m332[0m - [1mModel args: ModelArguments(model_name_or_path='merged-sft', tokenizer_name_or_path=None, load_in_4bit=False, load_in_8bit=False, cache_dir=None, use_fast_tokenizer=True, torch_dtype='float32', device_map='auto', trust_remote_code=True)[0m
+[32m2025-10-23 10:37:44.713[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m333[0m - [1mData args: DataArguments(dataset_name=None, dataset_config_name=None, train_file_dir='./data/reward', validation_file_dir='./data/reward', max_source_length=256, max_target_length=256, max_train_samples=1000, max_eval_samples=10, overwrite_cache=False, validation_split_percentage=1, preprocessing_num_workers=4)[0m
+[32m2025-10-23 10:37:44.714[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m334[0m - [1mTraining args: TrainingArguments(
+_n_gpu=0,
+adafactor=False,
+adam_beta1=0.9,
+adam_beta2=0.999,
+adam_epsilon=1e-08,
+auto_find_batch_size=False,
+bf16=False,
+bf16_full_eval=False,
+data_seed=None,
+dataloader_drop_last=False,
+dataloader_num_workers=0,
+dataloader_persistent_workers=False,
+dataloader_pin_memory=True,
+ddp_backend=None,
+ddp_broadcast_buffers=None,
+ddp_bucket_cap_mb=None,
+ddp_find_unused_parameters=False,
+ddp_timeout=30000,
+debug=[],
+deepspeed=None,
+disable_tqdm=False,
+dispatch_batches=None,
+do_eval=True,
+do_predict=False,
+do_train=True,
+eval_accumulation_steps=None,
+eval_delay=0,
+eval_steps=50,
+evaluation_strategy=steps,
+fp16=False,
+fp16_backend=auto,
+fp16_full_eval=False,
+fp16_opt_level=O1,
+fsdp=[],
+fsdp_config={'min_num_params': 0, 'xla': False, 'xla_fsdp_grad_ckpt': False},
+fsdp_min_num_params=0,
+fsdp_transformer_layer_cls_to_wrap=None,
+full_determinism=False,
+gradient_accumulation_steps=1,
+gradient_checkpointing=True,
+gradient_checkpointing_kwargs=None,
+greater_is_better=None,
+group_by_length=False,
+half_precision_backend=auto,
+hub_always_push=False,
+hub_model_id=None,
+hub_private_repo=False,
+hub_strategy=every_save,
+hub_token=<HUB_TOKEN>,
+ignore_data_skip=False,
+include_inputs_for_metrics=False,
+include_num_input_tokens_seen=False,
+include_tokens_per_second=False,
+jit_mode_eval=False,
+label_names=None,
+label_smoothing_factor=0.0,
+learning_rate=2e-05,
+length_column_name=length,
+load_best_model_at_end=False,
+local_rank=0,
+log_level=passive,
+log_level_replica=warning,
+log_on_each_node=True,
+logging_dir=outputs-rm-v1/runs/Oct23_10-37-44_cn0214010252l,
+logging_first_step=True,
+logging_nan_inf_filter=True,
+logging_steps=10,
+logging_strategy=steps,
+lr_scheduler_kwargs={},
+lr_scheduler_type=linear,
+max_grad_norm=1.0,
+max_steps=-1,
+metric_for_best_model=None,
+mp_parameters=,
+neftune_noise_alpha=None,
+no_cuda=False,
+num_train_epochs=1.0,
+optim=adamw_torch,
+optim_args=None,
+output_dir=outputs-rm-v1,
+overwrite_output_dir=True,
+past_index=-1,
+per_device_eval_batch_size=1,
+per_device_train_batch_size=3,
+prediction_loss_only=False,
+push_to_hub=False,
+push_to_hub_model_id=None,
+push_to_hub_organization=None,
+push_to_hub_token=<PUSH_TO_HUB_TOKEN>,
+ray_scope=last,
+remove_unused_columns=False,
+report_to=['tensorboard'],
+resume_from_checkpoint=None,
+run_name=outputs-rm-v1,
+save_on_each_node=False,
+save_only_model=False,
+save_safetensors=True,
+save_steps=500,
+save_strategy=steps,
+save_total_limit=3,
+seed=42,
+skip_memory_metrics=True,
+split_batches=False,
+tf32=None,
+torch_compile=False,
+torch_compile_backend=None,
+torch_compile_mode=None,
+torchdynamo=None,
+tpu_metrics_debug=False,
+tpu_num_cores=None,
+use_cpu=False,
+use_ipex=False,
+use_legacy_prediction_loop=False,
+use_mps_device=False,
+warmup_ratio=0.05,
+warmup_steps=0,
+weight_decay=0.001,
+)[0m
+[32m2025-10-23 10:37:44.714[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m335[0m - [1mScript args: ScriptArguments(use_peft=True, target_modules='all', lora_rank=8, lora_dropout=0.05, lora_alpha=16.0, modules_to_save=None, peft_path=None, template_name='vicuna')[0m
+[32m2025-10-23 10:37:44.714[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m336[0m - [1mProcess rank: 0, device: cpu, n_gpu: 0 distributed training: True, 16-bits training: False[0m
+Some weights of BloomForSequenceClassification were not initialized from the model checkpoint at merged-sft and are newly initialized: ['score.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[32m2025-10-23 10:37:45.270[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m398[0m - [34m[1mTokenizer: BloomTokenizerFast(name_or_path='merged-sft', vocab_size=250680, model_max_length=1000000000000000019884624838656, is_fast=True, padding_side='left', truncation_side='right', special_tokens={'bos_token': '<s>', 'eos_token': '</s>', 'unk_token': '<unk>', 'pad_token': '<pad>'}, clean_up_tokenization_spaces=False),  added_tokens_decoder={
+	0: AddedToken("<unk>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	1: AddedToken("<s>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	2: AddedToken("</s>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+	3: AddedToken("<pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+}[0m
+[32m2025-10-23 10:37:45.270[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m401[0m - [1mFine-tuning method: LoRA(PEFT)[0m
+[32m2025-10-23 10:37:45.270[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m406[0m - [1mInit new peft model[0m
+[32m2025-10-23 10:37:45.270[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m415[0m - [1mPeft target_modules: ['dense', 'dense_4h_to_h', 'dense_h_to_4h', 'query_key_value'][0m
+[32m2025-10-23 10:37:45.270[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m416[0m - [1mPeft lora_rank: 8[0m
+The installed version of bitsandbytes was compiled without GPU support. 8-bit optimizers, 8-bit multiplication, and GPU quantization are unavailable.
+trainable params: 3,146,752 || all params: 562,362,368 || trainable%: 0.5595594902964773
+[32m2025-10-23 10:37:45.612[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m459[0m - [1mtrain files: ./data/reward/dpo_zh_500.jsonl[0m
+[32m2025-10-23 10:37:45.612[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m464[0m - [1meval files: ./data/reward/dpo_zh_500.jsonl[0m
+Generating train split: 500 examples [00:00, 58218.64 examples/s]
+Generating validation split: 500 examples [00:00, 183815.58 examples/s]
+[32m2025-10-23 10:37:46.639[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m485[0m - [1mRaw datasets: DatasetDict({
+    train: Dataset({
+        features: ['system', 'history', 'question', 'response_chosen', 'response_rejected'],
+        num_rows: 500
+    })
+    validation: Dataset({
+        features: ['system', 'history', 'question', 'response_chosen', 'response_rejected'],
+        num_rows: 500
+    })
+})[0m
+[32m2025-10-23 10:37:46.640[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m533[0m - [34m[1mExample train_dataset[0]: {'system': '', 'history': [], 'question': '20个关于新鲜果汁菜单的口号，适用于一家名为"Dishes"的餐厅', 'response_chosen': '这里是一个名为“Dishes”的餐厅的20个口号，突出了其新鲜果汁菜单：\n\n1. “品尝Dishes新鲜果汁，感受不同！”\n2. “新鲜榨取，直达您的餐桌 - Dishes果汁纯享！”\n3. “用一杯清新的Dishes果汁开启您的一天！”\n4. “每一口Dishes新鲜果汁都是大自然的味道！”\n5. “Dishes：新鲜果汁是焦点！”\n6. “满足您的口腹之欲，享用Dishes口水直流的农场果汁！”\n7. “新鲜果汁，新鲜味道，新鲜菜肴 - 这是Dishes的承诺！”\n8. “用Dishes营养果汁获得每日所需的维生素和矿物质！”\n9. “解渴滋养心灵，品尝Dishes美味果汁！”\n10. “Dishes：每一口都是完美的味道！”\n11. “新鲜制作，完美平衡 - Dishes果汁是感官的享受！”\n12. “从农场到餐桌，Dishes果汁充满天然好处！”\n13. “踏入Dishes，品尝我们新鲜果汁的甜蜜！”\n14. “用Dishes 100%新鲜水果果汁呵护您的身体！”\n15. “Dishes：每一杯果汁都是用激情和关怀精心制作！”\n16. “沉醉于Dishes新鲜榨取果汁的健康热情！”\n17. “用Dishes招牌果汁混合物提升您的用餐体验！”\n18. “健康饮品的清新转变 - Dishes果汁必尝！”\n19. “加入Dishes的新鲜果汁革命 - 您的味蕾会感激您！”\n20. “Dishes：果汁永远新鲜，味道永远美味！”', 'response_rejected': '1. "与菜肴一起品尝新鲜！"\n2. "菜肴：新鲜果汁，新的开始！"\n3. "用菜肴的新鲜混合果汁提神！"\n4. "菜肴，新鲜就是最好的"\n5. "在菜肴庆祝新鲜"\n6. "与菜肴的新鲜果汁为健康干杯"\n7. "在菜肴发现新鲜的魔力"\n8. "品尝菜肴的新鲜果汁，感受不同"\n9. "在菜肴解锁新鲜"\n10. "用菜肴的新鲜果汁迎接新的一天"\n11. "在菜肴，每天都有新鲜"\n12. "用菜肴的新鲜果汁获得能量"\n13. "在菜肴为生活喝果汁"\n14. "拥抱健康，享受菜肴的新鲜果汁"\n15. "菜肴：新鲜与美味的交汇处"\n16. "在菜肴体验新鲜的力量"\n17. "菜肴：把健康送到你家门口"\n18. "像微风一样清新，菜肴的果汁"\n19. "生命太短暂，只为菜肴的新鲜果汁"\n20. "菜肴：新鲜始终是你一天的首选"'}[0m
+Running tokenizer on dataset (num_proc=4): 100%|█| 500/500 [00:00<00:00, 524.12 
+Filter: 100%|████████████████████████| 500/500 [00:00<00:00, 4498.91 examples/s]
+[32m2025-10-23 10:37:47.800[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m547[0m - [34m[1mNum train_samples: 365[0m
+[32m2025-10-23 10:37:47.800[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m548[0m - [34m[1mTokenized training example:[0m
+[32m2025-10-23 10:37:47.801[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m549[0m - [34m[1mA chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions.</s>USER: 我希望你能扮演一个专家的角色。你对于旅行规划的所有信息了如指掌。我会就旅行规划中的不同主题向你提问，你需要给我清晰、简洁和准确的信息。请确保你回答问题时充满自信。 
+
+主题 = 旅行规划 ASSISTANT:当然！我在这里可以帮助您解答任何关于旅行规划的问题。请随意问我任何与这个话题相关的问题，我会为您提供清晰、简洁和准确的信息。我会以礼貌、乐于助人和尊重的方式来帮助您，同时确保我的回答不包含任何有害或不道德的内容。
+您有关于旅行规划的具体问题吗？也许您正在寻找去哪里、如何规划行程或到达目的地后该做什么的建议？无论您有什么问题，请不要犹豫，我会尽力帮助您。[0m
+[32m2025-10-23 10:37:47.802[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m562[0m - [34m[1mExample eval_dataset[0]: {'system': '', 'history': [], 'question': '20个关于新鲜果汁菜单的口号，适用于一家名为"Dishes"的餐厅', 'response_chosen': '这里是一个名为“Dishes”的餐厅的20个口号，突出了其新鲜果汁菜单：\n\n1. “品尝Dishes新鲜果汁，感受不同！”\n2. “新鲜榨取，直达您的餐桌 - Dishes果汁纯享！”\n3. “用一杯清新的Dishes果汁开启您的一天！”\n4. “每一口Dishes新鲜果汁都是大自然的味道！”\n5. “Dishes：新鲜果汁是焦点！”\n6. “满足您的口腹之欲，享用Dishes口水直流的农场果汁！”\n7. “新鲜果汁，新鲜味道，新鲜菜肴 - 这是Dishes的承诺！”\n8. “用Dishes营养果汁获得每日所需的维生素和矿物质！”\n9. “解渴滋养心灵，品尝Dishes美味果汁！”\n10. “Dishes：每一口都是完美的味道！”\n11. “新鲜制作，完美平衡 - Dishes果汁是感官的享受！”\n12. “从农场到餐桌，Dishes果汁充满天然好处！”\n13. “踏入Dishes，品尝我们新鲜果汁的甜蜜！”\n14. “用Dishes 100%新鲜水果果汁呵护您的身体！”\n15. “Dishes：每一杯果汁都是用激情和关怀精心制作！”\n16. “沉醉于Dishes新鲜榨取果汁的健康热情！”\n17. “用Dishes招牌果汁混合物提升您的用餐体验！”\n18. “健康饮品的清新转变 - Dishes果汁必尝！”\n19. “加入Dishes的新鲜果汁革命 - 您的味蕾会感激您！”\n20. “Dishes：果汁永远新鲜，味道永远美味！”', 'response_rejected': '1. "与菜肴一起品尝新鲜！"\n2. "菜肴：新鲜果汁，新的开始！"\n3. "用菜肴的新鲜混合果汁提神！"\n4. "菜肴，新鲜就是最好的"\n5. "在菜肴庆祝新鲜"\n6. "与菜肴的新鲜果汁为健康干杯"\n7. "在菜肴发现新鲜的魔力"\n8. "品尝菜肴的新鲜果汁，感受不同"\n9. "在菜肴解锁新鲜"\n10. "用菜肴的新鲜果汁迎接新的一天"\n11. "在菜肴，每天都有新鲜"\n12. "用菜肴的新鲜果汁获得能量"\n13. "在菜肴为生活喝果汁"\n14. "拥抱健康，享受菜肴的新鲜果汁"\n15. "菜肴：新鲜与美味的交汇处"\n16. "在菜肴体验新鲜的力量"\n17. "菜肴：把健康送到你家门口"\n18. "像微风一样清新，菜肴的果汁"\n19. "生命太短暂，只为菜肴的新鲜果汁"\n20. "菜肴：新鲜始终是你一天的首选"'}[0m
+Running tokenizer on dataset (num_proc=4): 100%|█| 10/10 [00:00<00:00, 11.67 exa
+Filter: 100%|██████████████████████████| 10/10 [00:00<00:00, 1695.01 examples/s]
+[32m2025-10-23 10:37:48.753[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m575[0m - [34m[1mNum eval_samples: 5[0m
+[32m2025-10-23 10:37:48.753[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m576[0m - [34m[1mTokenized eval example:[0m
+[32m2025-10-23 10:37:48.755[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m577[0m - [34m[1mA chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions.</s>USER: 20个关于新鲜果汁菜单的口号，适用于一家名为"Dishes"的餐厅 ASSISTANT:这里是一个名为“Dishes”的餐厅的20个口号，突出了其新鲜果汁菜单：
+
+1. “品尝Dishes新鲜果汁，感受不同！”
+2. “新鲜榨取，直达您的餐桌 - Dishes果汁纯享！”
+3. “用一杯清新的Dishes果汁开启您的一天！”
+4. “每一口Dishes新鲜果汁都是大自然的味道！”
+5. “Dishes：新鲜果汁是焦点！”
+6. “满足您的口腹之欲，享用Dishes口水直流的农场果汁！”
+7. “新鲜果汁，新鲜味道，新鲜菜肴 - 这是Dishes的承诺！”
+8. “用Dishes营养果汁获得每日所需的维生素和矿物质！”
+9. “解渴滋养心灵，品尝Dishes美味果汁！”
+10. “Dishes：每一口都是完美的味道！”
+11. “新鲜制作，完美平衡 - Dishes果汁是感官的享受！”
+12. “从农场到餐桌，Dishes果汁充满天然好处！”
+13. “踏入Dishes，品尝我们新鲜果汁的甜蜜！”
+14. “用Dishes 100%新鲜水果果汁呵护您的身体！”
+15. “Dishes：每一杯果汁都是用激情和关怀精心制作！”
+16. “沉醉于Dishes新鲜榨取果汁的健康热情！”
+17. “用Dishes招牌果汁混合物提升您的用餐体验！”
+18. “健康饮品的清新转变 - Dishes果汁必尝！”
+19. “加入Dishes的新鲜果汁革命 - 您的味蕾会感激您！”
+20. “Dishes：果汁永远新鲜，味道永远美味！”[0m
+[32m2025-10-23 10:37:48.813[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m604[0m - [1m*** Train ***[0m
+You're using a BloomTokenizerFast tokenizer. Please note that with a fast tokenizer, using the `__call__` method is faster than using a method to encode the text followed by a call to the `pad` method to get a padded encoding.
+[32m2025-10-23 10:37:48.820[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m605[0m - [34m[1mTrain dataloader example: {'input_ids_chosen': tensor([[     3,      3,      3,  ..., 248369,  82795,    420],
+        [     3,      3,      3,  ...,     16,  12527,    420],
+        [     3,      3,      3,  ..., 150667,  20697,    420]]), 'attention_mask_chosen': tensor([[0, 0, 0,  ..., 1, 1, 1],
+        [0, 0, 0,  ..., 1, 1, 1],
+        [0, 0, 0,  ..., 1, 1, 1]]), 'input_ids_rejected': tensor([[     3,      3,      3,  ...,   2317,   1533, 162758],
+        [     3,      3,      3,  ...,  64316, 150032,    420],
+        [     3,      3,      3,  ...,  14554,  42287,   2498]]), 'attention_mask_rejected': tensor([[0, 0, 0,  ..., 1, 1, 1],
+        [0, 0, 0,  ..., 1, 1, 1],
+        [0, 0, 0,  ..., 1, 1, 1]]), 'return_loss': True}[0m
+  0%|                                                   | 0/122 [00:00<?, ?it/s]/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+Could not estimate the number of tokens of the input, floating-point operations will not be computed
+{'loss': 4.6273, 'learning_rate': 2.8571428571428573e-06, 'epoch': 0.01}        
+{'loss': 6.2571, 'learning_rate': 1.947826086956522e-05, 'epoch': 0.08}         
+{'loss': 11.0023, 'learning_rate': 1.773913043478261e-05, 'epoch': 0.16}        
+{'loss': 9.7077, 'learning_rate': 1.6000000000000003e-05, 'epoch': 0.25}        
+{'loss': 3.3122, 'learning_rate': 1.4260869565217392e-05, 'epoch': 0.33}        
+{'loss': 2.205, 'learning_rate': 1.2521739130434784e-05, 'epoch': 0.41}         
+ 41%|█████████████████▏                        | 50/122 [17:09<24:48, 20.67s/it]
+  0%|                                                     | 0/5 [00:00<?, ?it/s][A
+ 40%|██████████████████                           | 2/5 [00:02<00:03,  1.04s/it][A
+ 60%|███████████████████████████                  | 3/5 [00:04<00:03,  1.51s/it][A
+ 80%|████████████████████████████████████         | 4/5 [00:06<00:01,  1.65s/it][A
+                                                                                [A
+[A{'eval_loss': 12.633689880371094, 'eval_mse': 368.66552734375, 'eval_mae': 13.872332572937012, 'eval_runtime': 10.3021, 'eval_samples_per_second': 0.485, 'eval_steps_per_second': 0.485, 'epoch': 0.41}
+ 41%|█████████████████▏                        | 50/122 [17:19<24:48, 20.67s/it]
+100%|█████████████████████████████████████████████| 5/5 [00:08<00:00,  1.75s/it][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 2.2694, 'learning_rate': 1.0782608695652175e-05, 'epoch': 0.49}        
+{'loss': 2.0259, 'learning_rate': 9.043478260869565e-06, 'epoch': 0.57}         
+{'loss': 2.0704, 'learning_rate': 7.304347826086957e-06, 'epoch': 0.66}         
+{'loss': 2.3776, 'learning_rate': 5.565217391304348e-06, 'epoch': 0.74}         
+{'loss': 1.09, 'learning_rate': 3.8260869565217395e-06, 'epoch': 0.82}          
+ 82%|█████████████████████████████████▌       | 100/122 [34:26<07:27, 20.36s/it]
+  0%|                                                     | 0/5 [00:00<?, ?it/s][A
+ 40%|██████████████████                           | 2/5 [00:02<00:03,  1.12s/it][A
+ 60%|███████████████████████████                  | 3/5 [00:04<00:02,  1.47s/it][A
+ 80%|████████████████████████████████████         | 4/5 [00:06<00:01,  1.64s/it][A
+                                                                                [A
+[A{'eval_loss': 12.509858131408691, 'eval_mse': 354.9302978515625, 'eval_mae': 13.695752143859863, 'eval_runtime': 10.2677, 'eval_samples_per_second': 0.487, 'eval_steps_per_second': 0.487, 'epoch': 0.82}
+ 82%|█████████████████████████████████▌       | 100/122 [34:36<07:27, 20.36s/it]
+100%|█████████████████████████████████████████████| 5/5 [00:08<00:00,  1.77s/it][A
+                                                                                [A/home/SENSETIME/mengwenlu/anaconda3/envs/medicalgpt/lib/python3.10/site-packages/torch/utils/checkpoint.py:429: UserWarning: torch.utils.checkpoint: please pass in use_reentrant=True or use_reentrant=False explicitly. The default value of use_reentrant will be updated to be False in the future. To maintain current behavior, pass use_reentrant=True. It is recommended that you use use_reentrant=False. Refer to docs for more details on the differences between the two variants.
+  warnings.warn(
+{'loss': 0.897, 'learning_rate': 2.0869565217391305e-06, 'epoch': 0.9}          
+{'loss': 1.9481, 'learning_rate': 3.4782608695652175e-07, 'epoch': 0.98}        
+{'train_runtime': 2521.7845, 'train_samples_per_second': 0.145, 'train_steps_per_second': 0.048, 'train_loss': 3.7084730081870907, 'epoch': 1.0}
+100%|█████████████████████████████████████████| 122/122 [42:01<00:00, 20.67s/it]
+***** train metrics *****
+  epoch                    =        1.0
+  train_loss               =     3.7085
+  train_runtime            = 0:42:01.78
+  train_samples            =        500
+  train_samples_per_second =      0.145
+  train_steps_per_second   =      0.048
+[32m2025-10-23 11:19:50.735[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m619[0m - [34m[1mTraining metrics: {'train_runtime': 2521.7845, 'train_samples_per_second': 0.145, 'train_steps_per_second': 0.048, 'train_loss': 3.7084730081870907, 'epoch': 1.0, 'train_samples': 500}[0m
+[32m2025-10-23 11:19:50.736[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m620[0m - [1mSaving model checkpoint to outputs-rm-v1[0m
+[32m2025-10-23 11:19:50.883[0m | [1mINFO    [0m | [36m__main__[0m:[36mmain[0m:[36m625[0m - [1m*** Evaluate ***[0m
+100%|█████████████████████████████████████████████| 5/5 [00:07<00:00,  1.57s/it]
+***** eval metrics *****
+  epoch                   =         1.0
+  eval_loss               =     12.4317
+  eval_mae                =     13.6171
+  eval_mse                =    352.4664
+  eval_runtime            =  0:00:09.90
+  eval_samples            =          10
+  eval_samples_per_second =       0.505
+  eval_steps_per_second   =       0.505
+  perplexity              = 250634.0895
+[32m2025-10-23 11:20:00.801[0m | [34m[1mDEBUG   [0m | [36m__main__[0m:[36mmain[0m:[36m637[0m - [34m[1mEval metrics: {'eval_loss': 12.43174934387207, 'eval_mse': 352.4664001464844, 'eval_mae': 13.617128372192383, 'eval_runtime': 9.9052, 'eval_samples_per_second': 0.505, 'eval_steps_per_second': 0.505, 'epoch': 1.0, 'eval_samples': 10, 'perplexity': 250634.08953886648}[0m
